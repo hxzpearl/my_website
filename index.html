@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>胖奇的个人主页</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&family=Noto+Sans+SC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --clay-bg: #f0e8ff;
+      --clay-pink: #ffb3d1;
+      --clay-blue: #a8d8ff;
+      --clay-yellow: #ffe599;
+      --clay-green: #b8f0c8;
+      --clay-purple: #c9a8ff;
+      --clay-orange: #ffcba4;
+      --clay-white: #ffffff;
+      --text-dark: #2d1b69;
+      --text-mid: #5a4080;
+      --shadow-outer: 8px 8px 20px rgba(160,120,220,0.25), -4px -4px 12px rgba(255,255,255,0.8);
+      --shadow-inner: inset 3px 3px 8px rgba(160,120,220,0.2), inset -2px -2px 6px rgba(255,255,255,0.7);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans SC', sans-serif; }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: var(--clay-bg);
+      background-image:
+        radial-gradient(ellipse 60% 50% at 10% 20%, #e0d0ff 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 90% 80%, #ffd6ec 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, #d0eeff 0%, transparent 70%);
+      min-height: 100vh;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── Hero background image ── */
+    #hero-bg {
+      position: fixed;
+      inset: 0;
+      background: url('./001.jpg') center/cover no-repeat;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Custom Cursor ── */
+    body { cursor: none; }
+    #cursor {
+      width: 18px; height: 18px;
+      background: var(--clay-purple);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, background 0.2s, width 0.2s, height 0.2s;
+      box-shadow: 0 0 12px rgba(180,120,255,0.5);
+    }
+    #cursor.hover { width: 36px; height: 36px; background: var(--clay-pink); opacity: 0.7; }
+
+    /* ── Layout ── */
+    .page { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    /* ── Nav ── */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-xl);
+      padding: 16px 32px;
+      box-shadow: var(--shadow-outer);
+      margin-bottom: 56px;
+    }
+    .nav-logo {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.6rem; font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.5px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav-logo img {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 3px 3px 8px rgba(160,120,220,0.3);
+    }
+    .nav-links { display: flex; gap: 8px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700; font-size: 0.95rem;
+      color: var(--text-dark);
+      padding: 8px 18px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.15s;
+      display: inline-block;
+    }
+    .nav-links li:nth-child(1) a { background: #ffe8f5; border-color: #ffb3d1; }
+    .nav-links li:nth-child(2) a { background: #e8f4ff; border-color: #a8d8ff; }
+    .nav-links li:nth-child(3) a { background: #edfff3; border-color: #b8f0c8; }
+    .nav-links li:nth-child(4) a { background: #fff8e0; border-color: #ffe599; }
+    .nav-links li:nth-child(1) a:hover, .nav-links li:nth-child(1) a.active { background: #f472b6; color: #fff; border-color: #f472b6; }
+    .nav-links li:nth-child(2) a:hover, .nav-links li:nth-child(2) a.active { background: #60a5fa; color: #fff; border-color: #60a5fa; }
+    .nav-links li:nth-child(3) a:hover, .nav-links li:nth-child(3) a.active { background: #4ade80; color: #fff; border-color: #4ade80; }
+    .nav-links li:nth-child(4) a:hover, .nav-links li:nth-child(4) a.active { background: #fbbf24; color: #fff; border-color: #fbbf24; }
+    .nav-links a:active { transform: scale(0.95); filter: brightness(0.85); }
+
+    .hero-tags {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .hero-badge {
+      font-size: 0.85rem; font-weight: 700;
+      padding: 5px 14px; border-radius: 12px;
+      border: 2px solid transparent;
+    }
+    .hero-badge.b1 { background: #fce7f3; border-color: #f9a8d4; color: #9d174d; }
+    .hero-badge.b2 { background: #ede9fe; border-color: #c4b5fd; color: #4c1d95; }
+    .hero-badge.b3 { background: #dcfce7; border-color: #86efac; color: #14532d; }
+
+    /* ── Hero ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+    .hero-text { }
+    .hero-tag {
+      display: inline-block;
+      background: var(--clay-yellow);
+      color: var(--text-dark);
+      font-weight: 800; font-size: 0.85rem;
+      padding: 6px 16px; border-radius: 50px;
+      box-shadow: var(--shadow-outer);
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    .hero-name {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      white-space: nowrap;
+    }
+    .hero-name span {
+      background: linear-gradient(135deg, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 420px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-clay {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-weight: 800; font-size: 1rem;
+      border: none; cursor: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+    .btn-clay:active { transform: scale(0.95) translateY(2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #c084fc, #f472b6);
+      color: #fff;
+      box-shadow: 6px 6px 16px rgba(192,132,252,0.4), -3px -3px 10px rgba(255,255,255,0.7);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 8px 10px 24px rgba(192,132,252,0.5), -3px -3px 10px rgba(255,255,255,0.7); }
+    .btn-secondary {
+      background: var(--clay-white);
+      color: var(--text-dark);
+      box-shadow: var(--shadow-outer);
+    }
+    .btn-secondary:hover { transform: translateY(-3px); }
+
+    /* ── Avatar Card ── */
+    .hero-card {
+      background: rgba(255,255,255,0.6);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-outer);
+      padding: 40px 32px;
+      display: flex; flex-direction: column; align-items: center; gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      background: var(--clay-pink);
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+    .avatar-wrap {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--clay-purple), var(--clay-pink));
+      box-shadow: 8px 8px 20px rgba(192,132,252,0.35), -4px -4px 12px rgba(255,255,255,0.8), inset 2px 2px 6px rgba(255,255,255,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      position: relative; z-index: 1;
+      overflow: hidden;
+    }
+    .avatar-wrap img { object-position: center 10%; }
+    .hero-card-name {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.5rem; font-weight: 800;
+      color: var(--text-dark);
+    }
+    .hero-card-role {
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--text-mid);
+      background: var(--clay-blue);
+      padding: 5px 14px; border-radius: 50px;
+      box-shadow: var(--shadow-inner);
+    }
+    .hero-stats {
+      display: flex; gap: 20px; width: 100%;
+      justify-content: center;
+    }
+    .stat {
+      text-align: center;
+      background: rgba(255,255,255,0.5);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-inner);
+      flex: 1;
+    }
+    .stat-num {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.6rem; font-weight: 800;
+      color: var(--text-dark);
+    }
+    .stat-label { font-size: 0.75rem; font-weight: 700; color: var(--text-mid); }
+
+    /* ── Section Title ── */
+    .section-title {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.9rem; font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-title .pill {
+      font-size: 1rem;
+      background: var(--clay-green);
+      padding: 4px 14px; border-radius: 50px;
+      box-shadow: var(--shadow-outer);
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    .skill-chip {
+      background: rgba(255,255,255,0.65);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-outer);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: none;
+    }
+    .skill-chip:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 10px 14px 28px rgba(160,120,220,0.3), -4px -4px 12px rgba(255,255,255,0.8);
+    }
+    .skill-chip:active { transform: scale(0.95); box-shadow: var(--shadow-inner); }
+    .skill-icon { font-size: 2rem; margin-bottom: 8px; }
+    .skill-name { font-weight: 800; font-size: 0.85rem; color: var(--text-dark); }
+
+    /* ── Projects ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+    .project-card {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-outer);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: none;
+      position: relative; overflow: hidden;
+    }
+    .project-card:hover { transform: translateY(-6px); }
+    .project-card:active { transform: scale(0.97); }
+    .project-card.c1 { background: linear-gradient(135deg, #ffe0f0, #ffd6ec); }
+    .project-card.c2 { background: linear-gradient(135deg, #d6eeff, #c8e8ff); }
+    .project-card.c3 { background: linear-gradient(135deg, #e8ffd6, #d6ffea); }
+    .project-card.c4 { background: linear-gradient(135deg, #fff3d6, #ffe8b0); }
+    .project-blob {
+      position: absolute; top: -20px; right: -20px;
+      width: 80px; height: 80px; border-radius: 50%;
+      opacity: 0.4;
+    }
+    .c1 .project-blob { background: #f472b6; }
+    .c2 .project-blob { background: #60a5fa; }
+    .c3 .project-blob { background: #4ade80; }
+    .c4 .project-blob { background: #fbbf24; }
+    .project-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .project-title {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.25rem; font-weight: 800;
+      color: var(--text-dark); margin-bottom: 8px;
+    }
+    .project-desc { font-size: 0.9rem; font-weight: 600; color: var(--text-mid); line-height: 1.6; margin-bottom: 16px; }
+    .project-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.75rem; font-weight: 800;
+      padding: 4px 12px; border-radius: 50px;
+      background: rgba(255,255,255,0.6);
+      color: var(--text-dark);
+      box-shadow: var(--shadow-inner);
+    }
+
+    /* ── Danmaku ── */
+    .danmaku-wrap {
+      position: relative; width: 100%; height: 80px;
+      overflow: hidden; margin: 24px 0;
+      z-index: 1;
+    }
+    .danmaku-item {
+      position: absolute; white-space: nowrap;
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--text-dark); opacity: 0.45;
+      background: rgba(255,255,255,0.45);
+      padding: 5px 14px; border-radius: 50px;
+      animation: danmaku-move linear infinite;
+      pointer-events: none;
+    }
+    @keyframes danmaku-move {
+      from { transform: translateX(100vw); }
+      to   { transform: translateX(-100%); }
+    }
+    .danmaku-input-row {
+      display: flex; gap: 10px; justify-content: center;
+      position: relative; z-index: 1; margin-top: 8px;
+    }
+    .danmaku-input {
+      flex: 1; max-width: 320px;
+      padding: 10px 18px; border-radius: 50px;
+      border: 2px solid #e9d5ff;
+      background: rgba(255,255,255,0.7);
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.9rem; font-weight: 600;
+      color: var(--text-dark); outline: none;
+      box-shadow: var(--shadow-inner);
+    }
+    .danmaku-input:focus { border-color: var(--clay-purple); }
+    .danmaku-send {
+      padding: 10px 22px; border-radius: 50px;
+      background: linear-gradient(135deg, #c084fc, #f472b6);
+      color: #fff; font-weight: 800; font-size: 0.9rem;
+      border: none; cursor: pointer;
+      box-shadow: 4px 4px 12px rgba(192,132,252,0.4);
+      transition: transform 0.15s;
+    }
+    .danmaku-send:hover { transform: translateY(-2px); }
+    .danmaku-send:active { transform: scale(0.95); }
+
+    /* ── Contact ── */
+    .contact-section {
+      background: rgba(255,255,255,0.55);
+      border-radius: var(--radius-xl);
+      padding: 48px 40px;
+      box-shadow: var(--shadow-outer);
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .contact-section::before {
+      content: '';
+      position: absolute; bottom: -40px; left: -40px;
+      width: 160px; height: 160px;
+      background: var(--clay-blue);
+      border-radius: 50%; opacity: 0.3;
+    }
+    .contact-section::after {
+      content: '';
+      position: absolute; top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      background: var(--clay-yellow);
+      border-radius: 50%; opacity: 0.35;
+    }
+    .contact-title {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      color: var(--text-dark); margin-bottom: 12px;
+      position: relative; z-index: 1;
+    }
+    .contact-sub {
+      font-size: 1rem; font-weight: 600; color: var(--text-mid);
+      margin-bottom: 32px; position: relative; z-index: 1;
+    }
+    .social-links {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px; border-radius: 50px;
+      font-weight: 800; font-size: 0.95rem;
+      text-decoration: none; color: var(--text-dark);
+      background: rgba(255,255,255,0.7);
+      box-shadow: var(--shadow-outer);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: none;
+    }
+    .social-btn:hover { transform: translateY(-4px); }
+    .social-btn:active { transform: scale(0.95); box-shadow: var(--shadow-inner); }
+
+    /* ── QR Modal ── */
+    .qr-modal {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+    }
+    .qr-modal.open { display: flex; }
+    .qr-box {
+      background: rgba(255,255,255,0.95);
+      border-radius: var(--radius-xl);
+      padding: 32px; text-align: center;
+      box-shadow: var(--shadow-outer);
+      position: relative;
+    }
+    .qr-box img { width: 200px; height: 200px; object-fit: contain; border-radius: 12px; }
+    .qr-box p { margin-top: 12px; font-weight: 700; color: var(--text-mid); }
+    .qr-close {
+      position: absolute; top: 12px; right: 16px;
+      font-size: 1.2rem; cursor: pointer; color: var(--text-mid);
+      background: none; border: none; font-weight: 800;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 0.85rem; font-weight: 700;
+      color: var(--text-mid);
+      opacity: 0.7;
+    }
+
+    /* ── Floating blobs ── */
+    .blob {
+      position: fixed; border-radius: 50%;
+      pointer-events: none; z-index: 0;
+      animation: float 8s ease-in-out infinite;
+    }
+    .blob1 { width: 300px; height: 300px; background: radial-gradient(circle, #e9d5ff 0%, transparent 70%); top: -80px; left: -80px; animation-delay: 0s; }
+    .blob2 { width: 250px; height: 250px; background: radial-gradient(circle, #fce7f3 0%, transparent 70%); bottom: 10%; right: -60px; animation-delay: 3s; }
+    .blob3 { width: 200px; height: 200px; background: radial-gradient(circle, #dbeafe 0%, transparent 70%); top: 40%; left: -50px; animation-delay: 5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+
+    .page { position: relative; z-index: 1; }
+
+    /* ── Responsive ── */
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-card { order: -1; }
+      nav { flex-direction: column; gap: 16px; }
+      .contact-section { padding: 36px 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blob { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="hero-bg"></div>
+
+<!-- Floating background blobs -->
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<div class="page">
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-logo"><img src="./002.png" alt="胖奇头像" />胖奇</div>
+    <ul class="nav-links">
+      <li><a href="#about">首页</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#projects">项目</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="about">
+    <div class="hero-text">
+      <div class="hero-tag">👋 欢迎来到我的主页</div>
+      <h1 class="hero-name">你好，我是胖奇！</h1>
+      <div class="hero-tags">
+        <span class="hero-badge b1">🎓 南京大学</span>
+        <span class="hero-badge b2">📦 产品</span>
+        <span class="hero-badge b3">🤖 大模型</span>
+        <span class="hero-badge b1">🕹️ AI Agent玩家</span>
+      </div>
+      <p class="hero-desc">
+        我是来自南京大学硕士二年级的23岁女孩，对AI辅助网页和移动app开发充满热情！这里将记录我Vibe Coding成长历程❤网站持续更新中......
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-clay btn-primary">查看我的项目 →</a>
+        <a href="#contact" class="btn-clay btn-secondary">联系我 💬</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="avatar-wrap"><img src="./002.png" alt="胖奇头像" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" /></div>
+      <div class="hero-card-name">胖奇</div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">0+</div>
+          <div class="stat-label">项目</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">0+</div>
+          <div class="stat-label">年经验</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">技能</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2 class="section-title">技能栈 <span class="pill">Skills</span></h2>
+    <div class="skills-grid">
+      <div class="skill-chip"><div class="skill-icon">⚡</div><div class="skill-name">AI辅助开发<br><span style="font-weight:600;font-size:0.75rem;color:var(--text-mid)">Claude code、Cursor、trae、LongCat、Deepseek</span></div></div>
+      <div class="skill-chip"><div class="skill-icon">🔧</div><div class="skill-name">数据处理与分析<br><span style="font-weight:600;font-size:0.75rem;color:var(--text-mid)">Python、SQL、Excel、C</span></div></div>
+      <div class="skill-chip"><div class="skill-icon">🎨</div><div class="skill-name">可视化与设计<br><span style="font-weight:600;font-size:0.75rem;color:var(--text-mid)">AI Agent、Axure、Origin、PPT</span></div></div>
+      <div class="skill-chip"><div class="skill-icon">📦</div><div class="skill-name">逻辑与整理<br><span style="font-weight:600;font-size:0.75rem;color:var(--text-mid)">Xmind、飞书</span></div></div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2 class="section-title">我的项目 <span class="pill">Projects</span></h2>
+    <div class="projects-grid">
+      <div class="project-card c1">
+        <div class="project-blob"></div>
+        <div class="project-icon">🌟</div>
+        <div class="project-title">项目名称 1</div>
+        <p class="project-desc">在这里描述你的项目，它解决了什么问题，用了哪些技术。</p>
+        <div class="project-tags">
+          <span class="tag">标签1</span>
+          <span class="tag">标签2</span>
+        </div>
+      </div>
+      <div class="project-card c2">
+        <div class="project-blob"></div>
+        <div class="project-icon">🔮</div>
+        <div class="project-title">项目名称 2</div>
+        <p class="project-desc">在这里描述你的项目，它解决了什么问题，用了哪些技术。</p>
+        <div class="project-tags">
+          <span class="tag">标签1</span>
+          <span class="tag">标签2</span>
+        </div>
+      </div>
+      <div class="project-card c3">
+        <div class="project-blob"></div>
+        <div class="project-icon">🌿</div>
+        <div class="project-title">项目名称 3</div>
+        <p class="project-desc">在这里描述你的项目，它解决了什么问题，用了哪些技术。</p>
+        <div class="project-tags">
+          <span class="tag">标签1</span>
+          <span class="tag">标签2</span>
+        </div>
+      </div>
+      <div class="project-card c4">
+        <div class="project-blob"></div>
+        <div class="project-icon">✨</div>
+        <div class="project-title">项目名称 4</div>
+        <p class="project-desc">在这里描述你的项目，它解决了什么问题，用了哪些技术。</p>
+        <div class="project-tags">
+          <span class="tag">标签1</span>
+          <span class="tag">标签2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="contact-section">
+      <h2 class="contact-title">快来和我做朋友吧！🤝</h2>
+      <p class="contact-sub">有想法？随时欢迎留言！</p>
+      <div class="danmaku-wrap" id="danmaku-wrap"></div>
+      <div class="danmaku-input-row">
+        <input class="danmaku-input" id="danmaku-input" type="text" maxlength="40" placeholder="发一条弹幕给胖奇～" />
+        <button class="danmaku-send" id="danmaku-send">发送 🎉</button>
+      </div>
+      <div class="social-links" style="margin-top:28px;">
+        <a href="#" class="social-btn" id="btn-email">📧 邮箱</a>
+        <a href="#" class="social-btn" onclick="openQR('wechat');return false;">💬 微信</a>
+        <a href="https://github.com/hxzpearl" target="_blank" class="social-btn">🐙 GitHub</a>
+        <a href="#" class="social-btn" onclick="openQR('xhs');return false;">📕 小红书</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 胖奇 · 用 ❤️ 和 ☕ 构建</p>
+  </footer>
+
+</div>
+
+<!-- 复制成功提示 -->
+<div id="toast" style="display:none;position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:#2d1b69;color:#fff;padding:12px 28px;border-radius:50px;font-weight:700;font-size:0.95rem;z-index:2000;box-shadow:0 4px 20px rgba(0,0,0,0.2);">✅ 邮箱已复制！</div>
+
+<!-- QR Modals -->
+<div class="qr-modal" id="modal-wechat">
+  <div class="qr-box">
+    <button class="qr-close" onclick="closeQR('wechat')">✕</button>
+    <img src="./004.jpg" alt="微信二维码" />
+    <p>扫码添加微信 💬</p>
+  </div>
+</div>
+<div class="qr-modal" id="modal-xhs">
+  <div class="qr-box">
+    <button class="qr-close" onclick="closeQR('xhs')">✕</button>
+    <img src="./003.jpg" alt="小红书二维码" />
+    <p>扫码关注小红书 📕</p>
+  </div>
+</div>
+
+<script>
+  // QR modal
+  function openQR(type) { document.getElementById('modal-' + type).classList.add('open'); }
+  function closeQR(type) { document.getElementById('modal-' + type).classList.remove('open'); }
+  document.querySelectorAll('.qr-modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+  // Copy email
+  document.getElementById('btn-email').addEventListener('click', function(e) {
+    e.preventDefault();
+    navigator.clipboard.writeText('1098186117@qq.com').then(() => {
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2000);
+    });
+  });
+
+  // Danmaku
+  const defaultDanmaku = ['你好呀胖奇！', '好可爱的网站✨', '加油求职！', '南大yyds🎓', '小画家好厉害🎨', '来交朋友啦～'];
+  const wrap = document.getElementById('danmaku-wrap');
+  const lanes = [10, 40];
+
+  function launchDanmaku(text) {
+    const el = document.createElement('div');
+    el.className = 'danmaku-item';
+    el.textContent = text;
+    const duration = 8 + Math.random() * 6;
+    el.style.top = lanes[Math.floor(Math.random() * lanes.length)] + '%';
+    el.style.animationDuration = duration + 's';
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), (duration + 0.5) * 1000);
+  }
+
+  defaultDanmaku.forEach((t, i) => setTimeout(() => launchDanmaku(t), i * 1800));
+  setInterval(() => launchDanmaku(defaultDanmaku[Math.floor(Math.random() * defaultDanmaku.length)]), 3500);
+
+  function sendDanmaku() {
+    const input = document.getElementById('danmaku-input');
+    const text = input.value.trim();
+    if (!text) return;
+    launchDanmaku(text);
+    input.value = '';
+  }
+  document.getElementById('danmaku-send').addEventListener('click', sendDanmaku);
+  document.getElementById('danmaku-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendDanmaku(); });
+
+  // Nav active state
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.querySelectorAll('.nav-links a').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+    });
+  });
+
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .skill-chip, .project-card, .social-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Entrance animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.skill-chip, .project-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
